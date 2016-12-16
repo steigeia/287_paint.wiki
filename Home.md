@@ -34,7 +34,7 @@ In order to recreate an Etch-a-Sketch with an FPGA board, we first had to determ
 ## VGA
 A 640 x 480 VGA monitor acts as a grid of pixels that are independently set to triplet values of three fundamental colors: red, green, and blue, where each color intensity is represented by a 8-bit value. The first pixel activated is at the top-left, where x = 0 and y = 0, and then the monitor moves from left to right across the screen activating each pixel serially. After x = 640, the vga starts horizontal front porch of the vga until x = 655. At x = 655 the horizontal sync starts then from x = 747 to x = 793 the horizontal back porch is going on. After x = 793, x is set back to 0 and y is incremented by 1. This goes on until y = 480 which is where the vertical front porch starts. From y = 490 to 492 the vertical sync occurs then the vertical back porch goes on until y = 525. After y = 525 and x = 793 both x and y are set back to 0 and the process starts all over again. This cycle of front porch, sync and back porch is important so that the VGA knows when to 
 
-We referenced the Instructables project ["Snake" on an FPGA](http://www.instructables.com/id/Snake-on-an-FPGA-Verilog/) as a reference to interface with our VGA monitor. 
+We referenced the Instructables project ["Snake" on an FPGA](http://www.instructables.com/id/Snake-on-an-FPGA-Verilog/) as  to interface with our VGA monitor. 
 
 
 ## SRAM
