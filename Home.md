@@ -38,7 +38,7 @@ In order to recreate an Etch-a-Sketch with an FPGA board, we first had to determ
 ## VGA
 A 640 x 480 VGA monitor acts as a grid of pixels that are independently set to triplet values of three fundamental colors: red, green, and blue, where each color intensity is represented by a 8-bit value (0-255). The first pixel activated is at the top-left, where x = 0 and y = 0, and then the monitor moves from left to right across the screen activating each pixel serially. After x = 640, the vga starts horizontal front porch of the vga until x = 655. At x = 655 the horizontal sync starts then from x = 747 to x = 793 the horizontal back porch is going on. After x = 793, x is set back to 0 and y is incremented by 1. This goes on until y = 480 which is where the vertical front porch starts. From y = 490 to 492 the vertical sync occurs then the vertical back porch goes on until y = 525. After y = 525 and x = 793 both x and y are set back to 0 and the process starts all over again. This cycle of front porch, sync and back porch is important so that the screen knows when to set its own x and y positions back to 0. If you want to use a different resolution it is important that you change the front porch, sync and back porch values as well as the clock speed. For the 640 x 480 resolution, we down scaled our FPGA's 50 MHz clock down to 25 MHz. The VGA module provides xCount and yCount which allows for the rest of the project to know which pixel is being draw tot he screen at any given time.
 
-We referenced the Instructables project ["Snake" on an FPGA](http://www.instructables.com/id/Snake-on-an-FPGA-Verilog/) as  to interface with our VGA monitor. 
+We referenced the Instructables project ["Snake" on an FPGA](http://www.instructables.com/id/Snake-on-an-FPGA-Verilog/)  to interface with our VGA monitor. 
 
 
 ## SRAM
@@ -47,7 +47,7 @@ The VGA monitor and adapter do not have built-in memory, therefore the data to a
 
 The first requirement we needed to include was a ram reset. Lines 137-152 will set all of the pixels on the screen to black if `resetram` is high, while setting the location of the cursor to where it was originally at.
 
-**To avoid the cursor moving without each location being written to the SRAM (creating spaces), **
+**To avoid the cursor moving without each location being written to the SRAM (creating spaces),**
 
 Lines 163-200 adjust the location of the pixel based on `direction` set from our keyboard inputs while defining the boundaries of our screen. If the VGA has reached the location of the cursor, look at the value of `direction`. If the cursor can move in that direction, add (or subract) 1 from `writex` or `writey`. If the space bar is pressed (`direction == 5`, the current cursor position is saved in `prev_writex` and `prev_writey', `resetram <= 1`, and the values of RBG for the background are set to the current RGB values of the cursor.
 
@@ -59,7 +59,7 @@ Lastly, lines 241 to 274 are what blinks the cursor. If the VGA has reached the 
 
 In order to allow the user to interact with our project we chose to use a PS2 keyboard for inputs. The PS2 keyboard has it's own clock and data line which it uses to send key codes to the FPGA. When you push a key down, the PS2 keyboard will send out a code, C. If you continue to hold down the key, the PS2 keyboard will continue to send the key code over and over again, C ... C ... C. Once you release the key, the PS2 keyboard will normally send out the code F0 then the key code of the key pressed one last time, F0 C. The PS2 keyboard will send out additional codes along with F0 before the final code if certain special keys are pressed. These special keys are  not used in this project. The PS2 keyboard's clock will only run when it is sending data and the data should be read on the negedge of the clock. The data comes in the form starting bit of 0, 8 bit code, odd parity bit, and ending bit of 1. Because of certain errors that can occur it is important that if a full 11 bits are not received a certain time after receiving the first bit, you drop all bits received and restart the process of receiving a signal. In order to do this timing aspect the module must be run off of the FPGA's clock rather than the PS2 clock because the PS2 clock is not always running. In the always loop run by the FPGA's clock you can test for when the negedge of the PS2's clock occurs. this is possible because the FPGA's 50 MHz clock is a lot faster than a PS2's clock which only goes up to 16.7 kHz. 
  
-We referenced the post [PS2-Keyboard with Verilog...](http://www.alteraforum.com/forum/showthread.php?t=46549) as  to interface with our PS2 keyboard. 
+We referenced the post [PS2-Keyboard with Verilog...](http://www.alteraforum.com/forum/showthread.php?t=46549) to interface with our PS2 keyboard. 
 
 
 ## Conclusion
