@@ -66,7 +66,7 @@ We referenced the post [PS2-Keyboard with Verilog...](http://www.alteraforum.com
 
 ## Conclusion
 
-To conclude, we have successfully created a digital version of an Etch-a-Sketch and added additional functionality with colors and a changing background. 
+To conclude, we have successfully created a digital version of an Etch-a-Sketch and added additional functionality with colors and a changing background. We have outlined the goals we set and the hardware and modules used to complete them. With the provided design files and the resources we outlines, replication and modification of this project should be obtainable.
 
 ## Resources
 
