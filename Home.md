@@ -1,4 +1,4 @@
-## Overview
+## Overview lol
 
 Our goal was to replicate an Etch-A-Sketch using an Altera II DE2 FPGA board. The FPGA will output signals to a VGA monitor from an SP/2 keyboard.
 
