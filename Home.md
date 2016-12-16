@@ -13,6 +13,10 @@ Items used to create this project:
 
 **To use our Etch-a-Sketch**: Use the keyboard keys W, A, S, D, Q, E, Z, and C to move the drawing pixel up, left, down, right, , up and left, up and right, down and left, down and write respectively. Pressing the spacebar will clear the screen using the color that the drawing pixel currently is. This effectively sets the background color to the color of the drawing pixel. The keys R, G, and B, will change the colors of the drawing pixel to red, green, or blue, respectively. Turning all three on creates a black pixel, or turning all three off will create a white pixel. You can find the drawing pixel because it will be blinking between the color of the drawing pixel and the background color. If the drawing pixel is the same color as the background, the drawing pixel will blink grey.
 
+## Video
+
+[https://www.youtube.com/watch?v=0iur8l7tg_s&feature=youtu.be](https://www.youtube.com/watch?v=0iur8l7tg_s&feature=youtu.be)
+
 
 ## Background
 
