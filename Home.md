@@ -1,48 +1,50 @@
-Welcome to the 287_paint wiki!
-
-Overview
+## Overview
 
 Our goal was to replicate an Etch-A-Sketch using an Altera II DE2 FPGA board. The FPGA will output signals to a VGA monitor from an SP/2 keyboard.
 
+
 Items used to create this project:
+* Altera II DE2-115 board and power cable
+* VGA cable and monitor
+* SP/2 keyboard
+* USB cable for uploading to board
+* Quartus II software
 
-Altera II DE2-115 board and power cable
-VGA cable and monitor
-SP/2 keyboard
-USB cable for uploading to board
-Quartus II software
-To use our Etch-a-Sketch: Use the keyboard keys W, A, S, D, Q, E, Z, and C to move the drawing pixel up, left, down, right, , up and left, up and right, down and left, down and write respectively. Pressing the spacebar will clear the screen using the color that the drawing pixel currently is. This effectively sets the background color to the color of the drawing pixel. The keys R, G, and B, will change the colors of the drawing pixel to red, green, or blue, respectively. Turning all three on creates a black pixel, or turning all three off will create a white pixel. You can find the drawing pixel because it will be blinking between the color of the drawing pixel and the background color. If the drawing pixel is the same color as the background, the drawing pixel will blink grey.
 
-Background
+**To use our Etch-a-Sketch**: Use the keyboard keys W, A, S, D, Q, E, Z, and C to move the drawing pixel up, left, down, right, , up and left, up and right, down and left, down and write respectively. Pressing the spacebar will clear the screen using the color that the drawing pixel currently is. This effectively sets the background color to the color of the drawing pixel. The keys R, G, and B, will change the colors of the drawing pixel to red, green, or blue, respectively. Turning all three on creates a black pixel, or turning all three off will create a white pixel. You can find the drawing pixel because it will be blinking between the color of the drawing pixel and the background color. If the drawing pixel is the same color as the background, the drawing pixel will blink grey.
 
-What is an etch-a-sketch?
+
+## Background
+
+### What is an etch-a-sketch?
 
 An Etch-a-Sketch is a popular mechanical toy that has two knobs controlled by a user. These knobs scrape a stylus across a glass screen coated in aluminum dust, drawing a dark line in its wake. By shaking the entire device, the aluminum powder is redistributed across the screen and any image is “erased”. Essentially, an Etch-a-Sketch is a mechanical drawing tool that creates one, continuous contour line.
 
-Capabilities of Our System
+
+### Capabilities of Our System
 
 In order to recreate an Etch-a-Sketch with an FPGA board, we first had to determine what it is that we needed our system to do. We defined the following capabilities:
 
-Output a display on a VGA monitor. The display will consist of a solid background and a pixel that draws a line.
+* Output a display on a VGA monitor. The display will consist of a solid background and a pixel that draws a line.
 
-By using the W, S, A, D, Q, E, Z, and C keys, the user can specify which direction they would like the pixel to move, effectively drawing a line as it moves in that direction.
+* By using the W, S, A, D, Q, E, Z, and C keys, the user can specify which direction they would like the pixel to move, effectively drawing a line as it moves in that direction.
 
-Additional functionality is included by allowing the user to change colors of their pixel with the R, B, G keys. Pressing space bar will clear the screen and simultaneously set the color of the background to whatever values of R, B, G are selected.
+* Additional functionality is included by allowing the user to change colors of their pixel with the R, B, G keys. Pressing space bar will clear the screen and simultaneously set the color of the background to whatever values of R, B, G are selected.
 
-VGA
+## VGA
+A 640 x 480 VGA monitor acts as a grid of pixels that are independently set to triplet values of three fundamental colors: red, green, and blue, where each color intensity is represented by a 8-bit value. The first pixel activated is at the top-left, where x = 0 and y = 0, and then the monitor moves from left to right across the screen activating each pixel serially. After x = 640, the vga starts horizontal front porch of the vga until x = 655. At x = 655 the horizontal sync starts then from x = 747 to x = 793 the horizontal back porch is going on. After x = 793, x is set back to 0 and y is incremented by 1. This goes on until y = 480 which is where the vertical front porch starts. From y = 490 to 492 the vertical sync occurs then the vertical back porch goes on until y = 525. After y = 525 and x = 793 both x and y are set back to 0 and the process starts all over again. This cycle of front porch, sync and back porch is important so that the VGA knows when to 
 
-A 640 x 480 VGA monitor acts as a grid of pixels that are independently set to triplet values of three fundamental colors: red, green, and blue, where each color intensity is represented by a 8-bit value. The first pixel activated is at the top-left, where x = 0 and y = 0, and then the monitor moves from left to right across the screen activating each pixel serially. After x = 640, the vga starts horizontal front porch of the vga until x = 655. At x = 655 the horizontal sync starts then from x = 747 to x = 793 the horizontal back porch is going on. After x = 793, x is set back to 0 and y is incremented by 1. This goes on until y = 480 which is where the vertical front porch starts. From y = 490 to 492 the vertical sync occurs then the vertical back porch goes on until y = 525. After y = 525 and x = 793 both x and y are set back to 0 and the process starts all over again. This cycle of front porch, sync and back porch is important so that the VGA knows when to
+We referenced the Instructables project ["Snake" on an FPGA](http://www.instructables.com/id/Snake-on-an-FPGA-Verilog/) as a reference to interface with our VGA monitor. 
 
-We referenced the Instructables project "Snake" on an FPGA as a reference to interface with our VGA monitor.
 
-SRAM
+## SRAM
 
 The VGA monitor and adapter do not have built-in memory, therefore the data to activate pixels on the screen will not be stored. To achieve a stable image, we used a SRAM to write and update this information and continuously send it back to the VGA monitor.
 
-Keyboard
+## Keyboard
+ 
+## Conclusion
 
-Conclusion
+## Resources
 
-Resources
-
-VGA controller module from "Snake" on an FPGA by Daniel Lovegrove, Ian Sweetland, Kristjan Jacobson, and Roberto Alves
+* VGA controller module from ["Snake" on an FPGA](http://www.instructables.com/id/Snake-on-an-FPGA-Verilog/) by Daniel Lovegrove, Ian Sweetland, Kristjan Jacobson, and Roberto Alves
