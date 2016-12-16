@@ -66,6 +66,8 @@ We referenced the post [PS2-Keyboard with Verilog...](http://www.alteraforum.com
 
 ## Conclusion
 
+To conclude, we have successfully created a digital version of an Etch-a-Sketch and added additional functionality with colors and a changing background. 
+
 ## Resources
 
 * VGA controller module from ["Snake" on an FPGA](http://www.instructables.com/id/Snake-on-an-FPGA-Verilog/) by Daniel Lovegrove, Ian Sweetland, Kristjan Jacobson, and Roberto Alves
