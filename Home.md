@@ -53,7 +53,7 @@ From there, `sram_we = 0` and it begins writing out `sram_data`, sequentially ad
 
 Lines 241 to 268 are what blinks the cursor and writes the R, G, and B value of the cursor to SRAM when `xCount` equals `writex` and `yCount` equals `writey`. If the VGA has reached the position of the cursor, the if/else statements first check to see if the cursor is moving. If it is not, it then it looks at the values of the cursor and background colors. If these two are the same, the color of the cursor will blink between the same color as the background and grey. If not, it will blink between the color of the background and the current RGB value of the cursor.
 
-When the SRAM is not being reset and the VGA is not at the position of the cursor, lines 270 to 276 set the SRAM adress to '{xCount,yCount}' and sets the VGA colors to the values from the SRAM data.
+When the SRAM is not being reset and the VGA is not at the position of the cursor, lines 270 to 276 set the SRAM adress to `{xCount,yCount}` and sets the VGA colors to the values from the SRAM data.
 
 ## Keyboard
 
